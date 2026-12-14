@@ -1,0 +1,225 @@
+:host/* ==========================================================================
+   Parallax Cards Component Styles (React Bits Pro Inspired)
+   ========================================================================== */
+
+.parallax-cards-section {
+  position: relative;
+  width: 100%;
+  padding: 3rem 1rem 5rem 1rem;
+  box-sizing: border-box;
+}
+
+.parallax-cards-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.parallax-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  perspective: 1000px;
+}
+
+/* Individual Parallax Card */
+.parallax-card-container {
+  position: relative;
+  height: 440px;
+  border-radius: 20px;
+  background: rgba(14, 27, 42, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(14, 239, 255, 0.2);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.4s ease, border-color 0.4s ease;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.parallax-card-container:hover {
+  border-color: rgba(14, 239, 255, 0.8);
+  box-shadow: 0 25px 50px rgba(14, 239, 255, 0.25), 0 0 30px rgba(14, 239, 255, 0.2);
+}
+
+/* Layer 1: Background Image & Glow */
+.parallax-layer-bg {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  pointer-events: none;
+}
+
+.parallax-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.85) contrast(1.05);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.parallax-card-container:hover .parallax-card-img {
+  filter: brightness(1) contrast(1.1);
+}
+
+/* Layer 2: Gradient Mask & Vignette */
+.parallax-layer-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 27, 41, 0.2) 0%, rgba(8, 27, 41, 0.85) 80%, rgba(8, 27, 41, 0.98) 100%);
+  pointer-events: none;
+}
+
+/* Layer 3: Floating 3D Content */
+.parallax-layer-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.75rem;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Category Badge (Deep 3D Lift) */
+.parallax-card-badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #0ef;
+  background: rgba(8, 27, 41, 0.85);
+  padding: 0.4rem 0.85rem;
+  border-radius: 30px;
+  border: 1px solid rgba(14, 239, 255, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 10px rgba(14, 239, 255, 0.2);
+  transform: translateZ(40px);
+  transition: transform 0.3s ease;
+}
+
+.parallax-card-container:hover .parallax-card-badge {
+  transform: translateZ(55px);
+}
+
+/* Footer Details (Foreground 3D Lift) */
+.parallax-card-info {
+  transform: translateZ(30px);
+  transition: transform 0.3s ease;
+}
+
+.parallax-card-container:hover .parallax-card-info {
+  transform: translateZ(45px);
+}
+
+.parallax-card-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.parallax-card-desc {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+}
+
+.parallax-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0ef;
+  background: rgba(14, 239, 255, 0.12);
+  border: 1px solid rgba(14, 239, 255, 0.3);
+  padding: 0.45rem 1rem;
+  border-radius: 20px;
+  pointer-events: auto;
+  transition: all 0.3s ease;
+}
+
+.parallax-card-btn:hover {
+  background: #0ef;
+  color: #081b29;
+  box-shadow: 0 0 15px rgba(14, 239, 255, 0.5);
+}
+
+/* Lightbox Modal */
+.parallax-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 15, 24, 0.94);
+  backdrop-filter: blur(16px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.parallax-lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(14, 239, 255, 0.4);
+  box-shadow: 0 0 60px rgba(14, 239, 255, 0.3);
+}
+
+.parallax-lightbox-img {
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.parallax-lightbox-caption {
+  margin-top: 1rem;
+  text-align: center;
+  color: #fff;
+}
+
+.parallax-lightbox-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  font-size: 2.5rem;
+  color: #0ef;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: transform 0.2s ease;
+}
+
+.parallax-lightbox-close:hover {
+  transform: scale(1.2) rotate(90deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .parallax-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .parallax-card-container {
+    height: 380px;
+  }
+}

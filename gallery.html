@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography Gallery | Nagavenkata Akash</title>
+    <meta name="description" content="Official photography gallery of Nagavenkata Akash - Explore portraits, cinematic shots, events, and visual storytelling.">
+    <meta name="keywords" content="Nagavenkata Akash, Photography, Gallery, Portraits, Cinematic, Events, Visual Artist, Andhra Pradesh">
+    <meta name="author" content="Nagavenkata Akash">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Nagavenkata Akash | Photography Gallery">
+    <meta property="og:description" content="Interactive 3D Tilted Tiles photography showcase. Explore portraits, cinematic frames, and creative photos.">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets & Icons -->
+    <link rel="stylesheet" href="stylesheet.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <!-- React Bits Waves & Tilted Tiles Mounting Root -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <span class="logo-accent">&lt;</span>Akash<span class="logo-accent"> /&gt;</span>
+        </a>
+
+        <div class="menu-icon" id="menu-icon">
+            <i class='bx bx-menu'></i>
+        </div>
+
+        <nav class="navbar">
+            <a href="index.html#home" style="--i:1">Home</a>
+            <a href="index.html#about" style="--i:2">About</a>
+            <a href="index.html#skills" style="--i:3">Skills</a>
+            <a href="index.html#services" style="--i:4">Services</a>
+            <a href="index.html#projects" style="--i:5">Projects</a>
+            <a href="gallery.html" style="--i:6" class="active">Gallery <i class='bx bx-camera'></i></a>
+            <a href="index.html#contact" style="--i:7">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Gallery Hero Section -->
+    <section class="gallery-hero" id="gallery" style="padding-top: 120px; padding-bottom: 20px; text-align: center; position: relative; z-index: 2;">
+        <div class="section-header">
+            <div class="badge-tag" style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 15px; padding: 6px 16px; border-radius: 30px; background: rgba(14, 239, 255, 0.1); border: 1px solid rgba(14, 239, 255, 0.3); color: #0ef; font-size: 0.9rem; font-weight: 500;">
+                <i class='bx bx-camera'></i> Photography Showcase
+            </div>
+            <h2 class="heading" style="font-size: 2.8rem; font-weight: 700; margin-bottom: 10px;">
+                Visual <span>Storytelling</span> &amp; Gallery
+            </h2>
+            <p class="sub-heading" style="font-size: 1.1rem; color: #a0aec0; max-width: 650px; margin: 0 auto 20px;">
+                A curated 3D tilted tile showcase of portraits, cinematic moments, event captures, and creative compositions.
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
+                <a href="index.html" class="btn-box btn-outline" style="padding: 10px 24px; border-radius: 30px; border: 1px solid rgba(14,239,255,0.4); color: #0ef; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease;">
+                    <i class='bx bx-left-arrow-alt'></i> Back to Portfolio
+                </a>
+                <a href="https://www.instagram.com/akash_perepu/" target="_blank" rel="noopener noreferrer" class="btn-box glow-btn" style="padding: 10px 24px; border-radius: 30px; background: #0ef; color: #081b29; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 0 15px rgba(14,239,255,0.4);">
+                    <i class='bx bxl-instagram'></i> Instagram <i class='bx bx-link-external'></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Gallery Container featuring Parallax Cards & Tilted Tiles -->
+    <main style="position: relative; z-index: 2;">
+        <div id="parallax-cards-root"></div>
+        <div id="tilted-tiles-root"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-text">
+            <p>&copy; 2026 Nagavenkata Akash. All Rights Reserved. | CSE Student, Developer &amp; Visual Artist</p>
+        </div>
+
+        <div class="footer-iconTop">
+            <a href="index.html#home" title="Back to home"><i class='bx bx-home-alt'></i></a>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      href="https://wa.me/918096033660?text=Hello%2C%20I%20would%20like%20to%20contact%20you."
+      class="whatsapp-button"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Chat on WhatsApp"
+    >
+      <i class='bx bxl-whatsapp'></i>
+    </a>
+
+    <!-- Main JS -->
+    <script type="module" src="main.js"></script>
+</body>
+</html>
